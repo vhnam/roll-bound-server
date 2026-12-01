@@ -1,0 +1,11 @@
+# Gitleaks and Trivy are system binaries: `brew install gitleaks trivy`.
+# GUI git clients (e.g. VS Code) can run hooks without Homebrew on PATH, so add it here.
+pre-commit:
+  jobs:
+    - name: gitleaks
+      run: PATH="$PATH:/opt/homebrew/bin:/usr/local/bin" gitleaks git --pre-commit --staged --redact --no-banner .
+
+pre-push:
+  jobs:
+    - name: trivy
+      run: PATH="$PATH:/opt/homebrew/bin:/usr/local/bin" trivy fs --scanners vuln,misconfig --severity HIGH,CRITICAL --exit-code 1 --skip-dirs node_modules,dist --quiet .

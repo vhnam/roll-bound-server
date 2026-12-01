@@ -1,0 +1,5 @@
+scan:
+  scanners: [vuln, misconfig]
+  skip-dirs: [node_modules, dist]
+severity: [HIGH, CRITICAL]
+exit-code: 1
