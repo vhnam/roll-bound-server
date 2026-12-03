@@ -2,7 +2,7 @@ import { Global, Logger, Module, OnApplicationShutdown } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { ModuleRef } from "@nestjs/core";
 import { Pool } from "pg";
-import type { Env } from "../env.js";
+import type { Env } from "../config/env.js";
 
 export const PG_POOL = Symbol("PG_POOL");
 

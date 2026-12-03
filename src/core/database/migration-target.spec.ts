@@ -1,6 +1,6 @@
 import { Client } from "pg";
-import { migrate } from "../../migrations/migrate.js";
-import setup from "../../test/global-setup.js";
+import { migrate } from "../../../migrations/migrate.js";
+import setup from "../../../test/global-setup.js";
 
 vi.mock("pg", () => ({ Client: vi.fn() }));
 

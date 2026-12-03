@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { parseEnv } from "node:util";
 import { Client } from "pg";
 import { migrate } from "../migrations/migrate.js";
-import { databaseUrl as databaseUrlSchema } from "../src/core/env.js";
+import { databaseUrl as databaseUrlSchema } from "../src/core/config/env.js";
 
 function readTestDatabaseUrl() {
 	const fromFile = existsSync(".env")
