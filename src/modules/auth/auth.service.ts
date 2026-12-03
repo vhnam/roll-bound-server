@@ -120,17 +120,25 @@ export class AuthService {
 		}
 	}
 
+	async hasSessionCookie(cookie?: string): Promise<boolean> {
+		return (await this.findSessionCookie(cookie)) !== undefined;
+	}
+
+	private async findSessionCookie(cookie?: string) {
+		const { authCookies } = await this.auth.$context;
+		const name = authCookies.sessionToken.name;
+		return cookie
+			?.split(";")
+			.map((part) => part.trim())
+			.find((part) => part.startsWith(`${name}=`));
+	}
+
 	/** Headers that hold only the selected credential, or null if there is none. */
 	private async credentialHeaders({
 		cookie,
 		authorization,
 	}: Credentials): Promise<Headers | null> {
-		const { authCookies } = await this.auth.$context;
-		const name = authCookies.sessionToken.name;
-		const sessionCookie = cookie
-			?.split(";")
-			.map((part) => part.trim())
-			.find((part) => part.startsWith(`${name}=`));
+		const sessionCookie = await this.findSessionCookie(cookie);
 		const selectedAuthorization = authorization?.trim() ? authorization : null;
 		if (sessionCookie && selectedAuthorization) {
 			throw new AuthError(AuthErrorCode.INVALID_INPUT);

@@ -1,19 +1,9 @@
 import { HttpException } from "@nestjs/common";
-import { AuthErrorCode } from "./auth.constants.js";
-
-const STATUS: Record<AuthErrorCode, number> = {
-	INVALID_INPUT: 400,
-	INVALID_CREDENTIALS: 401,
-	UNAUTHENTICATED: 401,
-	EMAIL_TAKEN: 409,
-	ORIGIN_DENIED: 403,
-	RATE_LIMITED: 429,
-	AUTH_UNAVAILABLE: 503,
-};
+import { AUTH_ERROR_STATUS, type AuthErrorCode } from "./auth.constants.js";
 
 export class AuthError extends HttpException {
 	constructor(code: AuthErrorCode) {
-		super({ code }, STATUS[code]);
+		super({ code }, AUTH_ERROR_STATUS[code]);
 	}
 }
 
