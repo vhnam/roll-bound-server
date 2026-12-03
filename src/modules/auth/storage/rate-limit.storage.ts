@@ -1,8 +1,8 @@
 import { Logger } from "@nestjs/common";
 import type { ThrottlerStorage } from "@nestjs/throttler";
 import type { Pool } from "pg";
-import { AuthErrorCode } from "./auth.constants.js";
-import { AuthError, describeError } from "./auth.error.js";
+import { AuthErrorCode } from "../auth.constants.js";
+import { AuthError, describeError } from "../auth.error.js";
 
 type StorageRecord = Awaited<ReturnType<ThrottlerStorage["increment"]>>;
 

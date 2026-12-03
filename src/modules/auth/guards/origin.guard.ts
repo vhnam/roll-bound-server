@@ -7,10 +7,10 @@ import {
 import { ConfigService } from "@nestjs/config";
 import { Reflector } from "@nestjs/core";
 import type { Request } from "express";
-import type { Env } from "../../core/config/env.js";
-import { AuthErrorCode, OriginRule } from "./auth.constants.js";
-import { AuthError } from "./auth.error.js";
-import { AuthService } from "./auth.service.js";
+import type { Env } from "../../../core/config/env.js";
+import { AuthErrorCode, OriginRule } from "../auth.constants.js";
+import { AuthError } from "../auth.error.js";
+import { AuthService } from "../auth.service.js";
 
 const ORIGIN_RULE = "originRule";
 

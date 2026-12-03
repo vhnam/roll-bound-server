@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
 import { type ExecutionContext, Injectable } from "@nestjs/common";
 import { ThrottlerGuard } from "@nestjs/throttler";
-import { AuthErrorCode } from "./auth.constants.js";
-import { AuthError } from "./auth.error.js";
+import { AuthErrorCode } from "../auth.constants.js";
+import { AuthError } from "../auth.error.js";
 
 @Injectable()
 export class RateLimitGuard extends ThrottlerGuard {

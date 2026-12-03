@@ -20,8 +20,8 @@ import { OriginRule } from "./auth.constants.js";
 import { AuthService } from "./auth.service.js";
 import { type SignIn, signInSchema } from "./dto/sign-in.js";
 import { type SignUp, signUpSchema } from "./dto/sign-up.js";
-import { OriginGuard, RequireOrigin } from "./origin.guard.js";
-import { RateLimitGuard } from "./rate-limit.guard.js";
+import { OriginGuard, RequireOrigin } from "./guards/origin.guard.js";
+import { RateLimitGuard } from "./guards/rate-limit.guard.js";
 
 // A bearer request gets no cookie headers.
 function appendCookies(

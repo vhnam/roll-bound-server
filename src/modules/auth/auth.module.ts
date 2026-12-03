@@ -11,9 +11,9 @@ import { AUTH, createAuth } from "./auth.config.js";
 import { RATE_LIMIT } from "./auth.constants.js";
 import { AuthController } from "./auth.controller.js";
 import { AuthService } from "./auth.service.js";
-import { OriginGuard } from "./origin.guard.js";
-import { RateLimitGuard } from "./rate-limit.guard.js";
-import { PgRateLimitStorage } from "./rate-limit.storage.js";
+import { OriginGuard } from "./guards/origin.guard.js";
+import { RateLimitGuard } from "./guards/rate-limit.guard.js";
+import { PgRateLimitStorage } from "./storage/rate-limit.storage.js";
 
 @Module({
 	imports: [
