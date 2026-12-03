@@ -7,7 +7,7 @@ import { Reflector } from "@nestjs/core";
 import { AuthErrorCode } from "../../modules/auth/auth.constants.js";
 import { AuthError } from "../../modules/auth/auth.error.js";
 import { AuthService } from "../../modules/auth/auth.service.js";
-import type { PrincipalRequest } from "../../shared/decorators/current-user.decorator.js";
+import type { AuthenticatedRequest } from "../../shared/decorators/current-user.decorator.js";
 import { IS_PUBLIC } from "../../shared/decorators/public.decorator.js";
 
 @Injectable()
@@ -23,7 +23,7 @@ export class SessionGuard implements CanActivate {
 			[context.getHandler(), context.getClass()],
 		);
 		if (isPublic) return true;
-		const request = context.switchToHttp().getRequest<PrincipalRequest>();
+		const request = context.switchToHttp().getRequest<AuthenticatedRequest>();
 		const { session } = await this.auth.getSession({
 			cookie: request.headers.cookie,
 			authorization: request.headers.authorization,

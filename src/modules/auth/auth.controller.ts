@@ -11,11 +11,9 @@ import {
 	UsePipes,
 } from "@nestjs/common";
 import type { Response } from "express";
-import {
-	CurrentUser,
-	type Principal,
-} from "../../shared/decorators/current-user.decorator.js";
+import { CurrentUser } from "../../shared/decorators/current-user.decorator.js";
 import { Public } from "../../shared/decorators/public.decorator.js";
+import type { User } from "../../shared/types/user.js";
 import { OriginRule } from "./auth.constants.js";
 import { AuthService } from "./auth.service.js";
 import { type SignIn, signInSchema } from "./dto/sign-in.js";
@@ -115,7 +113,7 @@ export class AuthController {
 	}
 
 	@Get("me")
-	me(@CurrentUser() user: Principal) {
+	me(@CurrentUser() user: User) {
 		return user;
 	}
 }

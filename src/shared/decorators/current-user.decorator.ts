@@ -1,11 +1,10 @@
 import { createParamDecorator, type ExecutionContext } from "@nestjs/common";
 import type { Request } from "express";
+import type { User } from "../types/user.js";
 
-export type Principal = { id: string; name: string; email: string };
-
-export type PrincipalRequest = Request & { user?: Principal };
+export type AuthenticatedRequest = Request & { user?: User };
 
 export const CurrentUser = createParamDecorator(
 	(_data: unknown, context: ExecutionContext) =>
-		context.switchToHttp().getRequest<PrincipalRequest>().user,
+		context.switchToHttp().getRequest<AuthenticatedRequest>().user,
 );

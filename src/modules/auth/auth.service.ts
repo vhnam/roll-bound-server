@@ -3,7 +3,7 @@ import { isAPIError } from "better-auth/api";
 import { AUTH, type Auth } from "./auth.config.js";
 import { AuthErrorCode } from "./auth.constants.js";
 import { AuthError, describeError } from "./auth.error.js";
-import { type PublicSession, toPublicSession } from "./dto/public-session.js";
+import { type Session, toSession } from "./dto/session.js";
 
 export type Credentials = {
 	/** Raw `Cookie` header value. */
@@ -13,14 +13,14 @@ export type Credentials = {
 };
 
 export type IssuedSession = {
-	session: PublicSession;
+	session: Session;
 	setCookies: string[];
 	/** Signed credential for native clients. */
 	sessionToken: string;
 };
 
 export type SessionRead = {
-	session: PublicSession | null;
+	session: Session | null;
 	setCookies: string[];
 };
 
@@ -111,7 +111,7 @@ export class AuthService {
 			});
 			return {
 				session: response
-					? toPublicSession(response.user, response.session.expiresAt)
+					? toSession(response.user, response.session.expiresAt)
 					: null,
 				setCookies: result.getSetCookie(),
 			};
