@@ -38,3 +38,6 @@ export type OriginRule = (typeof OriginRule)[keyof typeof OriginRule];
 
 /** URL paths that hold auth and identity responses. */
 export const NO_STORE_PATHS = ["/api/auth", "/api/me"];
+
+/** Credential routes: 10 requests for each tracker in each 60 seconds. */
+export const RATE_LIMIT = { LIMIT: 10, WINDOW_MS: 60_000 } as const;

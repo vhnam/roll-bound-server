@@ -21,6 +21,7 @@ import { AuthService } from "./auth.service.js";
 import { type SignIn, signInSchema } from "./dto/sign-in.js";
 import { type SignUp, signUpSchema } from "./dto/sign-up.js";
 import { OriginGuard, RequireOrigin } from "./origin.guard.js";
+import { RateLimitGuard } from "./rate-limit.guard.js";
 
 // A bearer request gets no cookie headers.
 function appendCookies(
@@ -38,7 +39,7 @@ export class AuthController {
 	constructor(private readonly auth: AuthService) {}
 
 	@Public()
-	@UseGuards(OriginGuard)
+	@UseGuards(OriginGuard, RateLimitGuard)
 	@RequireOrigin(OriginRule.TRUSTED)
 	@Post("auth/web/sign-up")
 	async webSignUp(
@@ -51,7 +52,7 @@ export class AuthController {
 	}
 
 	@Public()
-	@UseGuards(OriginGuard)
+	@UseGuards(OriginGuard, RateLimitGuard)
 	@RequireOrigin(OriginRule.TRUSTED)
 	@HttpCode(200)
 	@Post("auth/web/sign-in")
@@ -65,7 +66,7 @@ export class AuthController {
 	}
 
 	@Public()
-	@UseGuards(OriginGuard)
+	@UseGuards(OriginGuard, RateLimitGuard)
 	@RequireOrigin(OriginRule.ABSENT)
 	@Post("auth/mobile/sign-up")
 	async nativeSignUp(@Body({ schema: signUpSchema }) body: SignUp) {
@@ -74,7 +75,7 @@ export class AuthController {
 	}
 
 	@Public()
-	@UseGuards(OriginGuard)
+	@UseGuards(OriginGuard, RateLimitGuard)
 	@RequireOrigin(OriginRule.ABSENT)
 	@HttpCode(200)
 	@Post("auth/mobile/sign-in")

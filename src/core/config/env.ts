@@ -1,3 +1,4 @@
+import { isIP } from "node:net";
 import { z } from "zod";
 
 const origin = z.string().refine(
@@ -41,6 +42,50 @@ export const databaseUrl = z.string().refine(
 	},
 );
 
+// Returns why an entry is not a safe proxy address or subnet, or undefined.
+function trustedProxyProblem(entry: string): string | undefined {
+	const [address, prefix, ...rest] = entry.split("/");
+	const version = address && !address.includes("%") ? isIP(address) : 0;
+	if (version === 0 || rest.length > 0) {
+		return `"${entry}" is not an IP address or CIDR subnet`;
+	}
+	if (prefix === undefined) return undefined;
+	const max = version === 4 ? 32 : 128;
+	if (!/^(0|[1-9]\d{0,2})$/.test(prefix) || Number(prefix) > max) {
+		return `"${entry}" has a malformed prefix`;
+	}
+	// A full-length prefix holds one address, the same as an entry with no prefix.
+	if (Number(prefix) === max) return undefined;
+	// Express compares IPv4 clients with IPv4-mapped IPv6 subnets, so a
+	// subnet that starts at ::/16 can trust every IPv4 address.
+	if (version === 4 && Number(prefix) < 8) {
+		return `"${entry}" trusts too many addresses`;
+	}
+	const firstGroup = address.split(":")[0];
+	if (
+		version === 6 &&
+		(Number(prefix) < 16 ||
+			!firstGroup ||
+			Number.parseInt(firstGroup, 16) === 0)
+	) {
+		return `"${entry}" trusts too many addresses`;
+	}
+	return undefined;
+}
+
+const trustedProxies = z
+	.string()
+	.optional()
+	.transform((value, context) => {
+		if (!value?.trim()) return [];
+		const entries = value.split(",").map((item) => item.trim());
+		for (const entry of entries) {
+			const problem = trustedProxyProblem(entry);
+			if (problem) context.addIssue({ code: "custom", message: problem });
+		}
+		return entries;
+	});
+
 export const envSchema = z
 	.object({
 		NODE_ENV: z.string().optional(),
@@ -51,6 +96,7 @@ export const envSchema = z
 			.string()
 			.transform((value) => value.split(",").map((item) => item.trim()))
 			.pipe(z.array(origin).min(1)),
+		TRUSTED_PROXIES: trustedProxies,
 	})
 	.superRefine((env, context) => {
 		if (env.NODE_ENV !== "production") return;

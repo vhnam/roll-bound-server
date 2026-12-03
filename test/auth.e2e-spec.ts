@@ -60,6 +60,10 @@ beforeAll(async () => {
 	http = request(app.getHttpServer());
 });
 
+beforeEach(async () => {
+	await app.get<Pool>(PG_POOL).query("delete from rate_limit");
+});
+
 afterAll(async () => {
 	try {
 		await app?.close();
